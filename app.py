@@ -370,7 +370,7 @@ das weiter (nur genannt).
 **Literatur.** Tarjan, R. E. (1982). *Sensitivity analysis of minimum spanning trees and shortest path trees.* Information Processing Letters 14(1), 30-33 (Korrigendum IPL 23, 1986, 219). Dixon, B., Rauch, M., & Tarjan, R. E.
 (1992). *Verification and sensitivity analysis of minimum spanning trees in linear time.* SIAM Journal on Computing 21(6), 1184-1192. Pettie, S. (2005). *Sensitivity analysis of minimum spanning trees in sub-inverse-Ackermann time.* ISAAC 2005
 (nur genannt). Holm, J., de Lichtenberg, K., & Thorup, M. (2001). *Poly-logarithmic deterministic fully-dynamic algorithms for connectivity, minimum spanning tree, 2-edge, and biconnectivity.* Journal of the ACM 48(4), 723-760 (nur genannt).
-Kruskal (1956) und Union-Find (Tarjan 1975) wie in der Kruskal-Demo.
+Kruskal (1956) und Union-Find (Tarjan und van Leeuwen 1984) wie in der Kruskal-Demo.
 
 Implementiert in `sens_algorithm.py` (Toleranzen, Ausfall, `DynamicMST`), `sens_scenario.py` (Instanzen), `sens_evaluation.py` (Kennzahlen, Rauschen, Ströme, Sweeps).
         """

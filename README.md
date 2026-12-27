@@ -98,6 +98,6 @@ Tests: `pip install -r requirements-dev.txt` und `python -m pytest tests/ -W err
 - Dixon, B., Rauch, M., & Tarjan, R. E. (1992). *Verification and sensitivity analysis of minimum spanning trees in linear time.* SIAM Journal on Computing 21(6), 1184–1192.
 - Pettie, S. (2005). *Sensitivity analysis of minimum spanning trees in sub-inverse-Ackermann time.* ISAAC 2005 (nur genannt, nicht gebaut).
 - Holm, J., de Lichtenberg, K., & Thorup, M. (2001). *Poly-logarithmic deterministic fully-dynamic algorithms for connectivity, minimum spanning tree, 2-edge, and biconnectivity.* Journal of the ACM 48(4), 723–760 (nur genannt, nicht gebaut).
-- Kruskal (1956) und Union-Find (Tarjan 1975) wie in der kruskal-demo.
+- Kruskal (1956) und Union-Find (Tarjan und van Leeuwen 1984) wie in der kruskal-demo.
 
 Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zur Reihe: [Spannbäume: vom Kruskal bis zum Zufallsbaum](https://sebastianhanisch.net/konzepte-spannbaum.html).
