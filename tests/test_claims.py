@@ -46,7 +46,7 @@ def test_most_edges_have_a_lot_of_room_and_a_few_decide():
 
 def test_room_is_independent_of_density_and_terrain_but_the_non_tree_room_grows_with_density():
     med = [T(k=k)["tree_med"] for k in (6, 10, 20, 1000)]
-    assert max(med) - min(med) < 0.5                                                          # ab k = 6 liegt der Baum in den Kandidaten: derselbe Baum
+    assert max(med) - min(med) < 0.5                                                          # gleicher Median; der Baum ist fast immer derselbe, einzelne Toleranzen nicht
     non = [T(k=k)["nontree_med"] for k in (3, 4, 6, 10, 20, 1000)]
     assert non == sorted(non) and within(non[0], 18.0, 25.0) is None and within(non[-1], 55.0, 66.0) is None
     for tr in (0.0, 0.6, 1.0):
@@ -159,12 +159,15 @@ def test_app_states_the_worst_case_of_the_built_fast_variant():
 
 
 def test_at_k6_the_tree_matches_the_complete_graph_in_49_of_50_instances():
-    """README: bei k = 6 liegt der Baum in 49 von 50 Instanzen schon in den Kandidaten."""
-    def tree_edges(seed, k):
+    """README: bei k = 6 liegt der Baum in 49 von 50 Instanzen schon in den Kandidaten; einzelne Toleranzen unterscheiden sich trotzdem."""
+    def margins(seed, k):
         a = ev.analyse(replace(B, seed=seed, k=k))
-        return {frozenset(a.inst.edges[i][:2]) for i in a.tree}
+        return {frozenset(a.inst.edges[t.edge][:2]): None if t.bridge else round(t.margin, 9) for t in a.tree_tols}
 
-    assert sum(tree_edges(s, 6) == tree_edges(s, 1000) for s in C.FEAS_SEEDS) == 49 and len(C.FEAS_SEEDS) == 50
+    pairs = [(margins(s, 6), margins(s, 1000)) for s in C.FEAS_SEEDS]
+    same_tree = [(a, b) for a, b in pairs if a.keys() == b.keys()]
+    assert len(same_tree) == 49 and len(C.FEAS_SEEDS) == 50
+    assert any(a != b for a, b in same_tree)
 
 
 def test_a_single_failure_costs_about_a_third_of_the_failed_edge_at_every_size():
