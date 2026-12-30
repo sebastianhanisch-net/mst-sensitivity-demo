@@ -163,7 +163,7 @@ def tolerances_naive(n, edges, tree):
 
 def tolerances_fast(n, edges, tree, order=None):
     """Tarjan-Idee: (1) Kruskal-Rekonstruktionsbaum über die Baumkanten (Pfadmaximum je Nichtbaumkante durch Hochklettern bis zum gemeinsamen Vorfahren), (2) Nichtbaumkanten in aufsteigender Ordnung:
-    jede belegt die noch unbedeckten Baumkanten ihres Baumpfads als Ersatz; ein Union-Find kontrahiert bedeckte Kanten. `order` = alle Kantennummern in Ordnung (aus dem Kruskal-Lauf); ohne sortiert die
+    jede belegt die noch unbedeckten Baumkanten ihres Baumpfads als Ersatz; ein Union-Find kontrahiert bedeckte Kanten. Das Hochklettern in (1) ist linear in der Höhe (schlechtestenfalls O(n·m)). `order` = alle Kantennummern in Ordnung (aus dem Kruskal-Lauf); ohne sortiert die
     Funktion selbst und weist die Vergleiche in `sort_steps` aus."""
     tree = set(tree)
     m = len(edges)

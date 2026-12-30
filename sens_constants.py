@@ -44,7 +44,7 @@ PRESET_HELP = {
     "Verpasste Änderung": "Seed 0, Rausch-Lauf 2: keine einzige Kante überschreitet ihre Einzeltoleranz, trotzdem ändert sich der Baum (1 Kante getauscht) - zwei kleine Änderungen zusammen reichen. Die Einzeltoleranzen sind nur für EINE Änderung ein Maß.",
     "Fehlalarm": "Seed 1, Rausch-Lauf 1: eine Kante überschreitet ihre Einzeltoleranz, der Baum bleibt trotzdem gleich - die Ersatzkante hat sich im selben Lauf mitbewegt.",
     "Starkes Rauschen (5 %)": "Standardinstanz mit ±5 % Rauschen: der Baum ändert sich in 90 % der 20 Läufe (bei ±1 %: 35 %); Lauf 1: 2 Kanten überschreiten ihre Einzeltoleranz, 2 werden getauscht.",
-    "Update lohnt nicht (dicht)": "Vollständiger Graph (465 Kanten), 50 Ausfälle (zufällige Baumkante löschen): das Update braucht 22071 Elementarschritte, Kruskal von vorn 249229 - aber mit gehaltener Sortierung nur 19732: das Löschen einer Baumkante scannt alle Nichtbaumkanten, im dichten Graphen ist das teurer als ein Union-Find-Durchlauf.",
+    "Update lohnt nicht (dicht)": "Vollständiger Graph (465 Kanten), 50 Ausfälle (zufällige Baumkante löschen): das Update braucht 22071 Elementarschritte, Kruskal von vorn 249229 - aber mit gehaltener Sortierung nur 19732: das Löschen einer Baumkante scannt alle Nichtbaumkanten, hier (30 Filialen, vollständig) ist das teurer als ein Union-Find-Durchlauf.",
 }
 # Beobachtete Spannweite der Kennzahl (MEDIAN über die 5 festen Instanzen Seeds 100000-100004) je Preset, mit Sicherheitsabstand: (Kennzahl, untere, obere Grenze).
 PRESET_EXPECTED_BANDS = {

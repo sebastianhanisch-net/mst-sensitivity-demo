@@ -3,9 +3,11 @@ Standard: 30 Filialen + Depot, k = 6, Zuschlag 0.3; 50 Instanzen Seeds 200000-20
 
 from dataclasses import replace
 from functools import lru_cache
+from pathlib import Path
 
 import pytest
 
+import sens_algorithm as A
 import sens_constants as C
 import sens_evaluation as ev
 
@@ -138,3 +140,45 @@ def test_deleting_tree_edges_loses_in_dense_graphs():
     within(dense["ratio_median"], 0.06, 0.12)                                                  # gegen Kruskal von vorn (mit Sortieren) gewinnt das Update immer
     assert dense["ratio_median"] < 0.15 and dense["cheaper_share"] == 100.0
     assert dense["delete_tree_update"] > dense["delete_tree_presorted"] and sparse["delete_tree_update"] < sparse["delete_tree_presorted"]
+
+
+# --- 4. Aufwandsangabe und eingeschränkte Aussagen --------------------------------------------------------------------------------------------------
+
+
+def test_app_states_the_worst_case_of_the_built_fast_variant():
+    """Die gebaute schnelle Variante sucht das Pfadmaximum durch Hochsteigen: auf einem Pfad 0-1-...-n mit Kanten (0, j) wachsen die Schritte
+    je Kante mit n. Die App darf dafür nicht O(m α(m, n)) angeben."""
+    per_edge = []
+    for n in (100, 800):
+        edges = [(i, i + 1, float(i + 1)) for i in range(n)] + [(0, j, float(10 * n + j)) for j in range(2, n + 1)]
+        run = A.mst(n + 1, edges)
+        per_edge.append(A.tolerances_fast(n + 1, edges, run.tree, order=run.order).steps / len(edges))
+    assert per_edge[1] > 5 * per_edge[0]
+    text = (Path(__file__).resolve().parent.parent / "app.py").read_text(encoding="utf-8")
+    assert "schlechtestenfalls $O(n\\,m)$" in text
+
+
+def test_at_k6_the_tree_matches_the_complete_graph_in_49_of_50_instances():
+    """README: bei k = 6 liegt der Baum in 49 von 50 Instanzen schon in den Kandidaten."""
+    def tree_edges(seed, k):
+        a = ev.analyse(replace(B, seed=seed, k=k))
+        return {frozenset(a.inst.edges[i][:2]) for i in a.tree}
+
+    assert sum(tree_edges(s, 6) == tree_edges(s, 1000) for s in C.FEAS_SEEDS) == 49 and len(C.FEAS_SEEDS) == 50
+
+
+def test_a_single_failure_costs_about_a_third_of_the_failed_edge_at_every_size():
+    """README: bezogen auf die ausgefallene Kante bleibt der Aufschlag bei rund einem Drittel, unabhängig von der Netzgröße."""
+    for n in (10, 20, 40, 80):
+        analyses = [ev.analyse(replace(B, n=n, seed=s)) for s in C.FEAS_SEEDS]
+        medians = [ev._median([100 * f.delta / a.inst.edges[f.edge][2] for f in a.failures if f.rep is not None]) for a in analyses]
+        within(ev._median(medians), 28.0, 37.0)
+
+
+def test_failure_cost_at_ten_filials_rounds_to_3_2():
+    assert round(T(n=10)["fail_med"], 1) == 3.2
+
+
+def test_in_small_complete_graphs_deleting_tree_edges_is_cheaper_than_recomputing():
+    """README: Die Aussage zum Löschen im vollständigen Graphen gilt für 30 Filialen; bei 10 ist das Update billiger."""
+    assert SX(mix="failures", k=1000, n=10)["ratio_presorted_median"] < 1.0 < SX(mix="failures", k=1000)["ratio_presorted_median"]

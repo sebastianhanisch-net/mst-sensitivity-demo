@@ -85,7 +85,7 @@ st.markdown(
 **(1) Toleranz** - um wie viel darf eine Baumkante teurer, eine Nichtbaumkante billiger werden, bevor der Baum wechselt? **(2) Ausfall** - fällt eine Baumkante aus, springt die billigste Ersatzkante über den
 Schnitt ein (oder es gibt keine: eine **Brücke**). **(3) Update** - reicht es, den Baum anzupassen (Kante einfügen, löschen, Kosten ändern), statt Kruskal von vorn zu rechnen?
 
-Außerdem: sagen die **Einzeltoleranzen** voraus, wann **Rauschen** auf allen Kanten den Baum ändert? In der Kruskal-Demo war das nur ein Zähler ("±1 % Rauschen ändert den Baum in 30 % der Läufe"); hier wird es erklärt.
+Außerdem: sagen die **Einzeltoleranzen** voraus, wann **Rauschen** auf allen Kanten den Baum ändert? In der Kruskal-Demo war das nur ein Zähler ("±1 % Rauschen ändert den Baum in 30 % der Läufe", Median über 5 Instanzen); hier wird es erklärt.
 """
 )
 st.caption(
@@ -308,7 +308,7 @@ if kind != "textbook":
         with st.spinner("Rechne..."):
             rows_c = _steps_curve(base)
         st.plotly_chart(build_steps_curve(rows_c), width="stretch", key="steps_curve")
-        st.caption("Beide liefern dieselben Toleranzen (Test); die schnelle Variante braucht weniger Schritte, weil sie jede Baumkante nur einmal belegt und nicht je Baumkante alle Nichtbaumkanten scannt.")
+        st.caption("Beide liefern dieselben Toleranzen (Test); auf diesen Instanzen braucht die schnelle Variante weniger Schritte, weil sie jede Baumkante nur einmal belegt und nicht je Baumkante alle Nichtbaumkanten scannt.")
     st.markdown("---")
 
     st.subheader("📐 Sweeps")
@@ -343,9 +343,9 @@ st.markdown(
 |---|---|---|
 | **Der Baum ist empfindlich gegen kleine Kostenänderungen** | Nur wegen weniger Kanten: der Spielraum der Baumkanten liegt im Median bei 30 % ihrer Kosten (Plan mit 30 Filialen, k = 6), aber 3.1 % der Baumkanten haben unter 1 % und 12.5 % unter 5 %; das 10. Perzentil aller Baumkanten liegt bei 3.8 %. Wenige fragile Kanten entscheiden, wann der Baum wechselt. | - |
 | **Einzeltoleranzen sagen das Rauschen voraus** | Gut, aber nicht exakt: bei ±1 % ändert sich der Baum in 28 % der Läufe, "irgendeine Kante überschreitet ihre Toleranz" sagt 36 % voraus - verpasst 4.0 % der Läufe (14 % der Änderungen: zwei Änderungen zusammen reichen), Fehlalarm in 12.2 % (34 % der Alarme: die Ersatzkante hat sich mitbewegt). Bei ±10 % ändert sich der Baum in 95 %. | - |
-| **Jede Baumkante hat eine Ersatzkante** | Nur in dichten Netzen: mit k = 3 hat der Baum im Mittel 4.5 % Brücken und 68 % der Instanzen mindestens eine, bei k = 4 0.4 % und 10 %, ab k = 6 keine. Fällt eine Baumkante aus, wird der Baum im Median 1.0 % teurer (größter Ausfall im Median 4.2 %); bei 10 Filialen 3.3 % (11.8 %), bei 80 nur 0.37 % (1.9 %). | Netzausbau, Redundanz |
+| **Jede Baumkante hat eine Ersatzkante** | Nur in dichten Netzen: mit k = 3 hat der Baum im Mittel 4.5 % Brücken und 68 % der Instanzen mindestens eine, bei k = 4 0.4 % und 10 %, ab k = 6 in den 50 Instanzen keine. Fällt eine Baumkante aus, wird der Baum im Median 1.0 % teurer (größter Ausfall im Median 4.2 %); bei 10 Filialen 3.2 % (11.8 %), bei 80 nur 0.37 % (1.9 %). | Netzausbau, Redundanz |
 | **Das Update lohnt immer** | Gegen Kruskal von vorn kostet es im Mittel 2.7 % der Schritte; gegen Kruskal mit gehaltener Sortierung 11 %. Aber das Löschen einer Baumkante scannt alle Nichtbaumkanten: im vollständigen Graph (30 Filialen, nur Ausfälle) ist es im Median das 1.46-fache der Neuberechnung mit gehaltener Sortierung (billiger nur in 8 % der Ströme), bei 60 Filialen das 2.58-fache. | Dynamische Datenstrukturen (Holm u. a. 2001, nicht gebaut) |
-| **Schnelle Toleranzen sind komplizierter, aber nötig** | Die Union-Find-Variante braucht bei 10 Filialen 38 %, bei 30 15 %, bei 80 nur 6 % der Schritte der naiven; beide liefern dieselben Werte (Test auf 320 Instanzen). Der Vorsprung wächst mit der Größe. | Pettie 2005 (nicht gebaut) |
+| **Schnelle Toleranzen sind komplizierter, aber sparsamer** | Die Union-Find-Variante braucht bei 10 Filialen 38 %, bei 30 15 %, bei 80 nur 6 % der Schritte der naiven (ohne die Sortierung, die aus dem Kruskal-Lauf übernommen wird); beide liefern dieselben Werte (Test auf 320 Instanzen). Der Vorsprung wächst mit der Größe. | Pettie 2005 (nicht gebaut) |
 | **Kosten ändern sich unabhängig und gleichverteilt** | Modell: jede Kante bekommt einen eigenen, gleichverteilten Faktor aus ±sigma. Korrelierte Änderungen (Geländeabschnitte, Materialpreise) sind nicht modelliert; Einzeltoleranzen gelten für EINE Änderung. | Echte Preisreihen |
 | **Elementarschritte sind Aufwand** | Ein Näherungsmaß (Nachbareinträge, gescannte Kanten, Sortier-Vergleiche, Union-Find-Zeiger), keine Laufzeit; die Update-Strukturen sind einfach (Pfadsuche, Schnittscan), nicht die polylogarithmischen. | - |
 """
@@ -362,8 +362,8 @@ with st.expander("📐 Mathematische Formulierung"):
 Spielraum $\tau(e) = c_{r(e)} - c_e$ ($\infty$ bei einer Brücke). Für eine Nichtbaumkante $f$ sei $g(f)$ die teuerste Baumkante auf dem Baumpfad zwischen ihren Enden: $T$ bleibt genau dann, wenn
 $(c'_f, f) > (c_{g(f)}, g(f))$; Spielraum $\tau(f) = c_f - c_{g(f)}$. Einzeltoleranzen gelten für **eine** Änderung; zwei Änderungen zugleich können den Baum ändern, obwohl jede innerhalb ihrer Toleranz liegt.
 
-**Aufwand.** Naiv $O(n(n + m))$ (Schnittsuche je Baumkante, Pfadsuche je Nichtbaumkante). Schnell: Nichtbaumkanten aufsteigend, Union-Find über den Baum, $O(m\,\alpha(m, n))$ nach der Idee von Tarjan (1982); Pettie (2005) senkt
-das weiter (nur genannt).
+**Aufwand.** Naiv $O(n(n + m))$ (Schnittsuche je Baumkante, Pfadsuche je Nichtbaumkante). Schnell (hier einfach umgesetzt): Nichtbaumkanten aufsteigend sortiert, Union-Find über den Baum, Pfadmaximum durch Hochsteigen im
+Rekonstruktionsbaum, schlechtestenfalls $O(n\,m)$. Mit den Verfahren nach Tarjan (1982) ginge es in $O(m\,\alpha(m, n))$; Pettie (2005) senkt das weiter (nur genannt).
 
 **Update.** Einfügen $O(n)$ (Pfadsuche), Löschen einer Nichtbaumkante $O(1)$, Löschen einer Baumkante $O(n + m)$ (Schnitt und Scan). Fully-dynamisch mit polylogarithmischer Zeit: Holm, de Lichtenberg und Thorup (2001), nur genannt.
 
